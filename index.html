@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ilm Quiz</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#06130c">
+<meta name="theme-color" content="#0f2b3d">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:dark;--ok:#2fbf5a;--bad:#e5484d;--bg:#06130c;--card:#0c2a19;--ink:#eaf8ee;--mut:#93b89f;--line:#1f4d31;--acc:#84e53a;--accink:#06130c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06130c;--card:#0c2a19;--ink:#eaf8ee;--mut:#93b89f;--line:#1f4d31}}
-:root[data-theme="dark"]{--bg:#06130c;--card:#0c2a19;--ink:#eaf8ee;--mut:#93b89f;--line:#1f4d31}
+:root{color-scheme:dark;--ok:#2fbf5a;--bad:#e5484d;--bg:#0f2b3d;--card:#16384d;--ink:#f2f5f8;--mut:#9fb6c4;--line:#2a4d63;--acc:#f08a3c;--accink:#0f2b3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2b3d;--card:#16384d;--ink:#f2f5f8;--mut:#9fb6c4;--line:#2a4d63}}
+:root[data-theme="dark"]{--bg:#0f2b3d;--card:#16384d;--ink:#f2f5f8;--mut:#9fb6c4;--line:#2a4d63}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;min-height:100vh}
@@ -36,8 +36,8 @@ button:disabled{opacity:.45}
 .timer{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}
 .timer i{display:block;height:100%;background:var(--ink);width:100%}
 .q{font-size:1.35rem;font-weight:700;line-height:1.3;margin:0 0 18px;min-height:5.2rem}
-.opt{background:linear-gradient(135deg,#1f7a44,#0f4f2b);color:#fff;border:2px solid #84e53a;text-align:left;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.opt.ok{background:#84e53a;border-color:#84e53a;color:#06130c}
+.opt{background:linear-gradient(135deg,#2d7fd1,#1d4a63);color:#fff;border:2px solid #f08a3c;text-align:left;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.opt.ok{background:#f08a3c;border-color:#f08a3c;color:#0f2b3d}
 .opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
 .big{font-size:3.4rem;margin:20px 0 0;text-align:center}
 .center{text-align:center}
@@ -57,8 +57,8 @@ input,select{font:inherit;width:100%;padding:14px;border-radius:12px;border:2px 
 .ar{direction:rtl;font-family:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;line-height:2.2;text-align:center;font-size:var(--fs,30px);margin:6px 0}
 .tr{font-size:.95rem;line-height:1.5;opacity:.85;margin:0 0 10px}
 .ab{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
-.ay{cursor:pointer}.ay.bm{background:rgba(255,184,0,.25);border-radius:8px}
-.num{color:#b8860b;font-size:.7em}.nonum .num{display:none}
+.ay{cursor:pointer}.ay.bm{background:rgba(240,138,60,.25);border-radius:8px}
+.num{color:#f08a3c;font-size:.7em}.nonum .num{display:none}
 .w.ok{color:#1f9d63}.w.bad{color:#d93f4c;font-weight:700}
 .w.hid{color:transparent!important;text-shadow:none!important;background:transparent!important}
 .qnav{display:flex;gap:10px;margin-top:12px}.qnav button{margin:0}
@@ -74,10 +74,10 @@ select.ls{margin:0 0 12px}
 .pos{color:var(--ok);font-weight:700}
 .neg{color:var(--bad);font-weight:700}
 
-.feat{background:linear-gradient(135deg,#2e9e4f,#0d4a2b);color:#fff;border-radius:22px;padding:18px;margin:10px 0 14px}
+.feat{background:linear-gradient(135deg,#2d7fd1,#1d4a63);color:#fff;border-radius:22px;padding:18px;margin:10px 0 14px}
 .feat h2{margin:4px 0 10px;font-size:1.5rem}.feat small{display:block;opacity:.8}.feat b{font-size:1.2rem}
 .frow{display:flex;justify-content:space-between;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;margin-bottom:10px}
-.white{background:#fff;color:#0d4a2b}
+.white{background:#fff;color:#1d4a63}
 .htop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:.9rem}
@@ -94,7 +94,7 @@ select.ls{margin:0 0 12px}
 .err{color:var(--bad)}
 .col{display:flex;flex-direction:column;gap:10px;margin:10px 0}
 .col.hide{display:none}
-.ay.cur{background:rgba(132,229,58,.25);border-radius:8px}
+.ay.cur{background:rgba(240,138,60,.25);border-radius:8px}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:20px 0 10px}
 .pod{flex:1;text-align:center;min-width:0}
 .pod .av{width:62px;height:62px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin:0 auto 6px;position:relative}
@@ -102,7 +102,7 @@ select.ls{margin:0 0 12px}
 .pod .crown{position:absolute;top:-16px;right:-8px;font-size:1.3rem}
 .pod .nm{font-weight:700;font-size:.9rem;margin:6px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pod .pt{display:inline-block;background:var(--acc);color:var(--accink);border-radius:99px;padding:3px 10px;font-weight:700;font-size:.85rem}
-.pod .blk{background:linear-gradient(#2e9e4f,#0d4a2b);color:#fff;border-radius:12px 12px 0 0;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700}
+.pod .blk{background:linear-gradient(#2d7fd1,#1d4a63);color:#fff;border-radius:12px 12px 0 0;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700}
 .pod.r1 .blk{height:110px}.pod.r2 .blk{height:80px}.pod.r3 .blk{height:60px}
 .lrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .lrow .rk{width:34px;font-weight:700;color:var(--mut)}
@@ -124,7 +124,7 @@ html,body{overscroll-behavior-y:contain}
 <main>
 <div id="bkwrap" style="display:none;margin-bottom:8px"><button class="alt" id="bk" data-i="back" style="width:auto;padding:8px 14px">← Retour</button></div>
 <section id="reg" class="hide">
-<div class="hero"><svg viewBox="0 0 200 132" role="img" aria-label="Coran"><path d="M70 122L130 88M130 122L70 88" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/><path d="M28 44Q64 32 100 48V94Q64 80 28 90Z" fill="#dff5e4" stroke="#84e53a" stroke-width="2"/><path d="M172 44Q136 32 100 48V94Q136 80 172 90Z" fill="#dff5e4" stroke="#84e53a" stroke-width="2"/><path d="M40 58Q64 52 90 62M40 68Q64 62 90 72M40 78Q64 72 90 82M160 58Q136 52 110 62M160 68Q136 62 110 72M160 78Q136 72 110 82" stroke="#06130c" stroke-width="2" fill="none" stroke-linecap="round"/><mask id="cm"><rect width="200" height="132" fill="#fff"/><circle cx="107" cy="16" r="10" fill="#000"/></mask><circle cx="98" cy="18" r="13" fill="#84e53a" mask="url(#cm)"/><circle cx="118" cy="13" r="2.5" fill="#84e53a"/></svg><h1 data-i="welcome">Bienvenue</h1><p data-i="sub">Crée ton compte pour jouer à Ilm Quiz.</p></div>
+<div class="hero"><svg viewBox="0 0 200 132" role="img" aria-label="Coran"><path d="M70 122L130 88M130 122L70 88" stroke="#f08a3c" stroke-width="6" stroke-linecap="round"/><path d="M28 44Q64 32 100 48V94Q64 80 28 90Z" fill="#e6f2ff" stroke="#f08a3c" stroke-width="2"/><path d="M172 44Q136 32 100 48V94Q136 80 172 90Z" fill="#e6f2ff" stroke="#f08a3c" stroke-width="2"/><path d="M40 58Q64 52 90 62M40 68Q64 62 90 72M40 78Q64 72 90 82M160 58Q136 52 110 62M160 68Q136 62 110 72M160 78Q136 72 110 82" stroke="#0f2b3d" stroke-width="2" fill="none" stroke-linecap="round"/><mask id="cm"><rect width="200" height="132" fill="#fff"/><circle cx="107" cy="16" r="10" fill="#000"/></mask><circle cx="98" cy="18" r="13" fill="#f08a3c" mask="url(#cm)"/><circle cx="118" cy="13" r="2.5" fill="#f08a3c"/></svg><h1 data-i="welcome">Bienvenue</h1><p data-i="sub">Crée ton compte pour jouer à Ilm Quiz.</p></div>
 <label><span data-i="lang">Langue des questions</span>
 <select id="lsel" class="ls"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option><option value="ha">Hausa</option><option value="sw" disabled>Kiswahili (bientôt)</option><option value="dje" disabled>Zarma (bientôt)</option><option value="ff" disabled>Fulfulde (bientôt)</option><option value="tr" disabled>Türkçe (bientôt)</option><option value="id" disabled>Bahasa Indonesia (bientôt)</option><option value="ur" disabled>اردو (bientôt)</option></select></label>
 <input id="eml" type="email" autocomplete="email" data-ph="emailph" placeholder="Adresse email">
@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.24.1 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.25.0 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -353,7 +353,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.24.1";
+var APPV="11.25.0";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.reload()};
