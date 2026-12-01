@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.22.5 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.22.6 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -335,7 +335,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.22.5";
+var APPV="11.22.6";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.reload()};
@@ -768,8 +768,8 @@ var ALPHA=[
 function pad2(n){return (n<10?"0":"")+n}
 function playFile(url,fallbackText){
  var a=new Audio(url);
- a.onerror=function(){note(T("audioMissing"))};
- var pr=a.play();if(pr&&pr.catch)pr.catch(function(){note(T("audioMissing"))})}
+ a.onerror=function(){speak(fallbackText,"ar")};
+ var pr=a.play();if(pr&&pr.catch)pr.catch(function(){speak(fallbackText,"ar")})}
 function renderDua(){var box=$("duaBox");box.innerHTML="";
  DUA.forEach(function(d,i){var c=document.createElement("div");c.className="rules";c.style.margin="10px 0";
   var k=document.createElement("p");k.className="mut";k.style.margin="0 0 6px";k.style.fontSize=".85rem";k.textContent=d.cat;c.appendChild(k);
@@ -782,7 +782,7 @@ function renderAlpha(){var box=$("alphaBox");box.innerHTML="";
  ALPHA.forEach(function(a,i){var t=document.createElement("button");t.className="alt";t.style.cssText="padding:10px 4px;margin:0;line-height:1.4";
   var big=document.createElement("div");big.textContent=a.l;big.style.fontSize="1.9rem";t.appendChild(big);
   var small=document.createElement("div");small.textContent=a.n;small.style.fontSize=".7rem";small.className="mut";t.appendChild(small);
-  t.onclick=function(){$("alphaInfo").textContent=a.l+" — "+a.n+" : "+a.w+" ("+a.f+")";playFile("alpha-"+pad2(i+1)+".mp3",a.l)};
+  t.onclick=function(){$("alphaInfo").textContent=a.l+" — "+a.n+" : "+a.w+" ("+a.f+")";playFile("alpha-"+pad2(i+1)+".mp3",a.l+" "+a.w)};
   g.appendChild(t)});
  box.appendChild(g);var info=document.createElement("p");info.id="alphaInfo";info.style.fontWeight="700";info.style.textAlign="center";box.appendChild(info)}
 function showDuaTab(which){var a=which==="dua";$("duaBox").classList.toggle("hide",!a);$("alphaBox").classList.toggle("hide",a);
