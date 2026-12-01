@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.22.2 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.22.3 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -335,7 +335,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.22.2";
+var APPV="11.22.3";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.reload()};
@@ -573,7 +573,7 @@ $("gtourn").onclick=function(){show("tourn")};
 var QF_FN="https://yxigtouknglbnqjqfedy.supabase.co/functions/v1/quran-audio";
 var QF_MAP={};
 function qfLoad(s){if(QF_MAP[s])return Promise.resolve(QF_MAP[s]);
- return fetch(QF_FN+"?surah="+s,{headers:{apikey:"sb_publishable_jjSq7Fvj5eEIKSrjuITNsw_LkHXHW7_"}}).then(function(r){return r.json()}).then(function(j){
+ return fetch(QF_FN+"?surah="+s,{headers:{apikey:"sb_publishable_jjSq7Fvj5eEIKSrjuITNsw_LkHXHW7_",Authorization:"Bearer sb_publishable_jjSq7Fvj5eEIKSrjuITNsw_LkHXHW7_"}}).then(function(r){if(!r.ok&&r.status!==502)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){
   if(!j||!j.audio||!j.audio.length)throw new Error(j&&j.error?String(j.error):"aucun audio renvoyé");
   var m={};j.audio.forEach(function(x){m[x.verse]=x.url});QF_MAP[s]=m;return m})}
 function attachUrls(items){if(!items.length)return Promise.resolve(items);
