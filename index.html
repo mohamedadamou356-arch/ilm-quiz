@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.22.4 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.22.5 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -335,7 +335,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.22.4";
+var APPV="11.22.5";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.reload()};
@@ -511,11 +511,11 @@ function playNext(){
  var it=PLAY.list[PLAY.i];
  document.querySelectorAll(".ay.cur").forEach(function(e){e.classList.remove("cur")});
  if(it.el){it.el.classList.add("cur");it.el.scrollIntoView({block:"center"})}
- var a=audioEl();a.playbackRate=SPEED;
+ var a=audioEl();
  a.onended=function(){PLAY.i++;setTimeout(playNext,250)};
  a.onerror=function(){note(T("audioMissing"));PLAY.i++;setTimeout(playNext,200)};
  if(!it.url){note(T("audioMissing"));PLAY.i++;setTimeout(playNext,200);return}
- a.src=it.url;
+ a.defaultPlaybackRate=SPEED;a.src=it.url;a.playbackRate=SPEED;
  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){note(T("audioMissing"));PLAY.i++;setTimeout(playNext,200)})}
 function playVerses(items){if(!items.length)return;PLAY.list=items;PLAY.i=0;PLAY.on=true;
  var b=$("qread");if(b)b.textContent=T("stopT");playNext()}
@@ -734,7 +734,7 @@ function renderVoiceSettings(){
  var box=$("spd");if(!box)return;box.innerHTML="";
  [0.25,0.5,0.75,1,1.25,1.5,1.75].forEach(function(x){var b=document.createElement("button");b.className="alt";b.style.width="auto";b.style.padding="6px 10px";b.style.margin="0";
   b.textContent=(x+"x").replace(".",",");if(Math.abs(x-SPEED)<0.001){b.style.background="var(--acc)";b.style.color="var(--accink)"}
-  b.onclick=function(){SPEED=x;try{localStorage.setItem("ilm_speed",String(x))}catch(e){}renderVoiceSettings()};box.appendChild(b)})}
+  b.onclick=function(){SPEED=x;try{localStorage.setItem("ilm_speed",String(x))}catch(e){}if(AUD){AUD.defaultPlaybackRate=x;AUD.playbackRate=x}renderVoiceSettings()};box.appendChild(b)})}
 if(window.speechSynthesis){speechSynthesis.addEventListener("voiceschanged",function(){renderVoiceSettings()})}
 
 var DUA=[
