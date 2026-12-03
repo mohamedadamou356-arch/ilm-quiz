@@ -11,13 +11,28 @@ android {
         applicationId = "com.ilmquiz.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "11.14.0"
+        versionCode = 4
+        versionName = "11.27.0"
+    }
+
+    // Une seule clé fixe pour toutes les compilations : les mises à jour s'installent par-dessus.
+    signingConfigs {
+        create("fixed") {
+            storeFile = file("ilm-debug.jks")
+            storePassword = "ilmquiz2026"
+            keyAlias = "ilmkey"
+            keyPassword = "ilmquiz2026"
+            storeType = "pkcs12"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("fixed")
+        }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("fixed")
         }
     }
 
