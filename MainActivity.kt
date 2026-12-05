@@ -17,6 +17,11 @@ import android.os.Build
 import android.os.Bundle
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import android.os.Handler
+import android.os.Looper
+import java.util.Locale
 import android.webkit.PermissionRequest
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -87,7 +92,7 @@ class MainActivity : Activity() {
                 return true
             }
         }
-        web.addJavascriptInterface(Bridge(this), "IlmAndroid")
+        web.addJavascriptInterface(Bridge(this, web), "IlmAndroid")
         web.loadUrl(SITE)
     }
 
@@ -127,7 +132,49 @@ class MainActivity : Activity() {
 }
 
 /** Pont JavaScript : le site envoie les points, le niveau, la série et demande les notifications. */
-class Bridge(private val ctx: Context) {
+class Bridge(private val ctx: Context, private val web: WebView) {
+
+    // Synthèse vocale Android (la voix du téléphone), utilisée par le site
+    private var tts: TextToSpeech? = null
+    @Volatile private var ttsReady = false
+    private val main = Handler(Looper.getMainLooper())
+
+    private fun ensureTts() {
+        if (tts != null) return
+        tts = TextToSpeech(ctx) { status ->
+            ttsReady = (status == TextToSpeech.SUCCESS)
+            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) {}
+                override fun onDone(utteranceId: String?) {
+                    main.post { web.evaluateJavascript("if(window.stNativeDone)stNativeDone()", null) }
+                }
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) {
+                    main.post { web.evaluateJavascript("if(window.stNativeDone)stNativeDone()", null) }
+                }
+            })
+        }
+    }
+
+    /** Lit un texte avec la voix Android. Retourne 1 = lu, 0 = langue/voix absente, -1 = moteur en cours de démarrage. */
+    @JavascriptInterface
+    fun speak(text: String, lang: String): Int {
+        ensureTts()
+        if (!ttsReady) return -1
+        val engine = tts ?: return 0
+        val loc = Locale.forLanguageTag(lang)
+        val r = engine.setLanguage(loc)
+        if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) return 0
+        main.post { engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "ilm-" + System.currentTimeMillis()) }
+        return 1
+    }
+
+    /** Arrête la lecture en cours. */
+    @JavascriptInterface
+    fun stopSpeak() {
+        main.post { tts?.stop() }
+    }
+
 
     @JavascriptInterface
     fun setPoints(points: Int, plan: String, nick: String) {
