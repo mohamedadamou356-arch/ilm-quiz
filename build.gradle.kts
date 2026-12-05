@@ -1,47 +1,41 @@
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-}
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-android {
-    namespace = "com.ilmquiz.app"
-    compileSdk = 34
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
-    defaultConfig {
-        applicationId = "com.ilmquiz.app"
-        minSdk = 26
-        targetSdk = 34
-        versionCode = 5
-        versionName = "11.31.0"
-    }
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="Ilm Quiz"
+        android:supportsRtl="true">
 
-    // Une seule clé fixe pour toutes les compilations : les mises à jour s'installent par-dessus.
-    signingConfigs {
-        create("fixed") {
-            storeFile = file("ilm-debug.jks")
-            storePassword = "ilmquiz2026"
-            keyAlias = "ilmkey"
-            keyPassword = "ilmquiz2026"
-            storeType = "pkcs12"
-        }
-    }
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
-    buildTypes {
-        debug {
-            signingConfig = signingConfigs.getByName("fixed")
-        }
-        release {
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("fixed")
-        }
-    }
+        <receiver
+            android:name=".IlmWidget"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+    </application>
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-}
+</manifest>
