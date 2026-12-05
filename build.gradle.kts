@@ -11,8 +11,8 @@ android {
         applicationId = "com.ilmquiz.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "11.27.0"
+        versionCode = 5
+        versionName = "11.31.0"
     }
 
     // Une seule clé fixe pour toutes les compilations : les mises à jour s'installent par-dessus.
