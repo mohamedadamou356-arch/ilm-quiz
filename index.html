@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.46.0 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.48.0 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -343,6 +343,7 @@ html,body{overscroll-behavior-y:contain}
 
 <style>#courses{--bg:#07172F;--card:#0E2A4F;--ink:#F4F7FC;--mut:#A9BCD6;--line:#2A5C8C;--acc:#F5A044;--accink:#07172F;--ok:#31D6C0;--g2:#174B83;--gold:#FFD477;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:24px}#courses h1,#courses h2{color:var(--gold)}#courses .rules{line-height:1.8;font-size:1.02rem}</style>
 <section id="courses" class="hide">
+<img src="cours-fond.png" alt="" style="display:block;width:100%;height:auto;border-radius:14px;margin:0 0 10px">
 <h1 data-i="crT">Cours islamiques</h1>
 <p class="mut" id="crNote" style="font-size:.8rem;margin:0 0 8px"></p>
 <div id="crList"></div>
@@ -465,7 +466,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.46.0";
+var APPV="11.48.0";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.replace(location.pathname+"?v="+Date.now())};
@@ -1409,7 +1410,10 @@ function bdLoad(){loadStats().then(function(){return ptBest()}).then(function(){
 var COURSES=[{id:"tawhid",name:"Tawhid",desc:"La croyance en l’Unicité d’Allah",lessons:[
  {t:"Qu’est-ce que le Tawhid ?",x:"Le Tawhid est la croyance que Allah est Unique, sans associé. Il se divise en trois parties : la seigneurie (Rububiyya), l’adoration (Uluhiyya), et les noms et attributs (Asma wa Sifat).",q:"En combien de parties se divise le Tawhid ?",a:"En trois parties."},
  {t:"Tawhid ar-Rububiyya",x:"C’est croire qu’Allah seul crée, fait vivre, et gouverne toutes choses. Le Coran dit : « Allah est le Créateur de toute chose » (Az-Zumar 39:62, traduction de sens).",q:"Qui seul crée toutes choses ?",a:"Allah."},
- {t:"Tawhid al-Uluhiyya",x:"C’est reconnaître que seul Allah mérite l’adoration. Dans la sourate Al-Fatiha, on dit : « C’est Toi seul que nous adorons, et c’est Toi seul dont nous implorons secours » (1:5, traduction de sens).",q:"À qui seul l’adoration est-elle due ?",a:"À Allah."}]}];
+ {t:"Tawhid al-Uluhiyya",x:"C’est reconnaître que seul Allah mérite l’adoration. Dans la sourate Al-Fatiha, on dit : « C’est Toi seul que nous adorons, et c’est Toi seul dont nous implorons secours » (1:5, traduction de sens).",q:"À qui seul l’adoration est-elle due ?",a:"À Allah."},
+ {t:"Tawhid al-Asma wa Sifat",x:"C’est croire qu’Allah possède les noms et les attributs décrits dans le Coran et la Sunna, sans les déformer, sans les nier, et sans les comparer à ceux des créatures. Le Coran dit : « Rien ne Lui ressemble, et Il est l’Audient, le Clairvoyant » (Ash-Shura 42:11, traduction de sens).",q:"Peut-on comparer les attributs d’Allah à ceux de Sa création ?",a:"Non, Allah n’a aucune ressemblance avec Sa création."},
+ {t:"Le Shirk, l’opposé du Tawhid",x:"Le shirk est d’associer à Allah un autre dans ce qui Lui est propre : l’adoration, l’invocation, la crainte révérencielle. C’est la faute la plus grave. Le Coran dit : « Allah ne pardonne pas qu’on Lui associe quoi que ce soit » (An-Nisa 4:48, traduction de sens).",q:"Quelle est la faute la plus grave envers Allah ?",a:"Le shirk, c’est-à-dire associer quelqu’un à Allah."},
+ {t:"La profession de foi : La ilaha illa Allah",x:"Cette parole signifie : il n’y a de divinité digne d’adoration qu’Allah. Elle comporte une négation (il n’y a pas de divinité) et une affirmation (sauf Allah). Elle résume tout le Tawhid, et c’est la première chose que l’on prononce pour entrer dans l’Islam.",q:"Que signifie « La ilaha illa Allah » ?",a:"Il n’y a de divinité digne d’adoration qu’Allah."}]}];
 /* Illustration originale (SVG) pour les cartes de cours : ciel étoilé, croissant, motif géométrique */
 function courseArt(){
  var st="";var seed=7;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
