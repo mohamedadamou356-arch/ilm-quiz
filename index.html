@@ -118,7 +118,7 @@ html,body{overscroll-behavior-y:contain}
 #updbar.hide{display:none}#updbar button{width:auto;padding:8px 14px;background:var(--accink);color:#fff;margin:0}
 .avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.avgrid button{font-size:2rem;padding:12px 0;background:var(--card);border:2px solid var(--line)}.avgrid button.on{border-color:var(--acc);background:var(--acc)}
 .lvls{display:flex;gap:6px;margin:12px 0 2px}.lvls button{padding:9px 4px;font-size:.85rem;background:var(--card);color:var(--ink);border:2px solid var(--line)}.lvls button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
-:root[data-theme-color="green"]{--acc:#84e53a!important;--accink:#06130c!important;--bg:#06130c!important;--card:#0c2a19!important;--ink:#eaf8ee!important;--mut:#93b89f!important;--line:#1f4d31!important;--g2:#1f7a44!important;--ok:#2fbf5a!important}#fbar,#ftools,#fhelp{display:none!important}</style>
+:root[data-theme-color="green"]{--acc:#84e53a!important;--accink:#06130c!important;--bg:#06130c!important;--card:#0c2a19!important;--ink:#eaf8ee!important;--mut:#93b89f!important;--line:#1f4d31!important;--g2:#1f7a44!important;--ok:#2fbf5a!important}#fbar,#ftools,#fhelp{display:none!important}#qbody .ay{position:relative;transition:background .25s}#qbody .ay.cur{position:relative;padding-left:30px;border-radius:10px;background:rgba(240,138,60,.18)}#qbody .ay.cur::before{content:"☝";position:absolute;left:4px;top:50%;font-size:20px;transform:translateY(-50%);animation:pointer 1s ease-in-out infinite}@keyframes pointer{0%,100%{transform:translate(0,-50%)}50%{transform:translate(4px,-50%)}}</style>
 </head>
 <body>
 <main>
@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.42.0 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.43.0 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -445,7 +445,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.42.0";
+var APPV="11.43.0";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.replace(location.pathname+"?v="+Date.now())};
@@ -944,7 +944,7 @@ function renderMemoScreen(){var d=memoScreenData();
   var sm=document.createElement("div");sm.className="mut";sm.style.fontSize=".8rem";sm.textContent=got+" / "+x.numberOfAyahs+" "+(T("memoVerses")||"versets");
   t.appendChild(b);t.appendChild(sm);
   var tag=document.createElement("span");tag.style.cssText="font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:10px;flex:none";
-  tag.textContent=st==="done"?("✅ "+(T("memoDone")||"Terminée")):st==="prog"?(T("memoInProg")||"En cours"):(T("memoNew")||"À commencer");
+  tag.textContent=st==="done"?("✅ "+(T("memoDone")||"Terminée")):st==="prog"?(T("memoInProg")||"En cours"):"";
   tag.style.background=st==="done"?"var(--acc)":(st==="prog"?"var(--line)":"transparent");
   tag.style.color=st==="done"?"var(--accink)":"var(--ink)";
   tag.style.border=st==="new"?"1px solid var(--line)":"none";
