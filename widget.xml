@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-
-    <application
-        android:allowBackup="true"
-        android:icon="@drawable/ic_launcher"
-        android:label="Ilm Quiz"
-        android:supportsRtl="true">
-
-        <activity
-            android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <receiver
-            android:name=".IlmWidget"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_info" />
-        </receiver>
-    </application>
-
-</manifest>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:id="@+id/wRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+ android:orientation="vertical" android:gravity="center_vertical" android:padding="14dp"
+ android:background="@drawable/widget_royal_bg">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  android:gravity="center_vertical" android:orientation="horizontal">
+  <TextView android:id="@+id/wBrand" android:layout_width="0dp" android:layout_height="wrap_content"
+   android:layout_weight="1" android:text="ILM QUIZ" android:textColor="@color/royal_gold"
+   android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.12"/>
+  <TextView android:id="@+id/wLevel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+   android:text="Niveau 1" android:textColor="@color/royal_muted" android:textSize="11sp"/>
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  android:layout_marginTop="7dp" android:gravity="center_vertical" android:orientation="horizontal">
+  <TextView android:id="@+id/wPoints" android:layout_width="0dp" android:layout_height="wrap_content"
+   android:layout_weight="1" android:text="★ 0 points" android:textColor="@color/royal_white"
+   android:textSize="22sp" android:textStyle="bold"/>
+  <TextView android:id="@+id/wPlay" android:layout_width="wrap_content" android:layout_height="wrap_content"
+   android:background="@drawable/widget_royal_button" android:gravity="center" android:minWidth="82dp"
+   android:padding="10dp" android:text="JOUER  ›" android:textColor="@color/royal_navy"
+   android:textSize="12sp" android:textStyle="bold"/>
+ </LinearLayout>
+ <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="10dp"
+  android:layout_marginBottom="8dp" android:background="@color/royal_divider"/>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  android:orientation="horizontal" android:gravity="center_vertical">
+  <TextView android:id="@+id/wQuiz" android:layout_width="0dp" android:layout_height="wrap_content"
+   android:layout_weight="1" android:gravity="center" android:padding="5dp" android:text="Quiz"
+   android:textColor="@color/royal_turquoise" android:textSize="11sp"/>
+  <TextView android:id="@+id/wQuran" android:layout_width="0dp" android:layout_height="wrap_content"
+   android:layout_weight="1" android:gravity="center" android:padding="5dp" android:text="Coran"
+   android:textColor="@color/royal_white" android:textSize="11sp"/>
+  <TextView android:id="@+id/wDua" android:layout_width="0dp" android:layout_height="wrap_content"
+   android:layout_weight="1" android:gravity="center" android:padding="5dp" android:text="Du'a"
+   android:textColor="@color/royal_white" android:textSize="11sp"/>
+  <TextView android:id="@+id/wTasbih" android:layout_width="0dp" android:layout_height="wrap_content"
+   android:layout_weight="1" android:gravity="center" android:padding="5dp" android:text="Tasbih"
+   android:textColor="@color/royal_white" android:textSize="11sp"/>
+ </LinearLayout>
+</LinearLayout>
