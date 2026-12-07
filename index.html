@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.55.1 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.55.2 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -387,7 +387,7 @@ html,body{overscroll-behavior-y:contain}
 <button class="alt" id="rmBack" data-i="back">← Retour</button>
 </section>
 
-<button id="langGo" aria-label="Langue" style="position:fixed;top:8px;right:8px;z-index:50;width:38px;height:38px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:1.1rem">🌐</button><div id="langMenu" style="display:none;position:fixed;top:52px;right:8px;z-index:51;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;flex-direction:column;gap:4px"><button class="alt" data-l="fr" style="margin:0;padding:8px 14px">Français</button><button class="alt" data-l="en" style="margin:0;padding:8px 14px">English</button><button class="alt" data-l="ar" style="margin:0;padding:8px 14px">العربية</button><button class="alt" data-l="ha" style="margin:0;padding:8px 14px">Hausa</button></div>
+<button id="langGo" aria-label="Langue" style="position:fixed;bottom:96px;left:12px;z-index:50;width:38px;height:38px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:1.1rem">🌐</button><div id="langMenu" style="display:none;position:fixed;bottom:142px;left:12px;z-index:51;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;flex-direction:column;gap:4px"><button class="alt" data-l="fr" style="margin:0;padding:8px 14px">Français</button><button class="alt" data-l="en" style="margin:0;padding:8px 14px">English</button><button class="alt" data-l="ar" style="margin:0;padding:8px 14px">العربية</button><button class="alt" data-l="ha" style="margin:0;padding:8px 14px">Hausa</button></div>
 <section id="board" class="hide">
 <h1 data-i="boardT">Classement</h1>
 <div id="lb"></div>
@@ -493,7 +493,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.55.1";
+var APPV="11.55.2";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.replace(location.pathname+"?v="+Date.now())};
