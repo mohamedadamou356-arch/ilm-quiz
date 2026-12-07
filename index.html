@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.56.2 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.57.0 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -396,6 +396,13 @@ html,body{overscroll-behavior-y:contain}
 <button class="alt" id="favBack" data-i="back">← Retour</button>
 </section>
 
+<div id="miniBar" style="display:none;position:fixed;left:10px;right:10px;bottom:92px;z-index:30;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px">
+<span id="miniTitle" style="flex:1;font-size:.85rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></span>
+<button id="miniPP" class="main" style="width:auto;margin:0;padding:6px 12px">⏸</button>
+<button id="miniNext" class="alt" style="width:auto;margin:0;padding:6px 12px">⏭</button>
+<button id="miniX" class="alt" style="width:auto;margin:0;padding:6px 10px" aria-label="Fermer">✕</button>
+</div>
+
 <section id="board" class="hide">
 <h1 data-i="boardT">Classement</h1>
 <div id="lb"></div>
@@ -502,7 +509,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.56.2";
+var APPV="11.57.0";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.replace(location.pathname+"?v="+Date.now())};
@@ -538,7 +545,7 @@ var CUR="reg";function show(id){if(CUR==="stories"&&id!=="stories"){stStop();amb
  var on={home:"th",board:"tb",quran:"tk",dua:"tdu",prof:"tp"};$("tabs").classList.toggle("hide",!on[id]);
  ["th","tb","tk","tp"].forEach(function(t){$(t).classList.toggle("on",on[id]===t)});
  if(id==="home"){refreshMe().then(renderHome).catch(function(){});checkTourNotif();loadStats()}
- if(id==="board")loadLb();if(id==="prof"){loadProf();renderNotifBtn();loadStats();loadLevel()}if(id==="tourn")renderTourn();if(id==="dua"){renderDua();renderAlpha();showDuaTab("dua")}if(id==="memo")renderMemoScreen();if(id==="prayer")prayLoad();if(id==="audio")auRender();if(id==="progress"){prLoad();bdLoad()}if(id==="courses"){crBackList()}if(id==="ramadan"){rmLoad()}if(id==="favs"){favLoad().then(favRender)}if(id==="dua"||id==="courses"||id==="quran"){favLoad()}var lgb=$("langGo");if(lgb)lgb.classList.toggle("hide",id==="game"||id==="end");if(id==="home"){ramCheck()}if(id==="tasbih")tasRender();if(id==="stories")stRender();if(id==="help"){renderHelp();renderVoices()}}
+ if(id==="board")loadLb();if(id==="prof"){loadProf();renderNotifBtn();loadStats();loadLevel()}if(id==="tourn")renderTourn();if(id==="dua"){renderDua();renderAlpha();showDuaTab("dua")}if(id==="memo")renderMemoScreen();if(id==="prayer")prayLoad();if(id==="audio")auRender();if(id==="progress"){prLoad();bdLoad()}if(id==="courses"){crBackList()}if(id==="ramadan"){rmLoad()}miniRefresh();if(id==="favs"){favLoad().then(favRender)}if(id==="dua"||id==="courses"||id==="quran"){favLoad()}var lgb=$("langGo");if(lgb)lgb.classList.toggle("hide",id==="game"||id==="end");if(id==="home"){ramCheck()}if(id==="tasbih")tasRender();if(id==="stories")stRender();if(id==="help"){renderHelp();renderVoices()}}
 function renderHome(){if(!ME)return;syncWidget();var lb=$("lvls");lb.innerHTML="";
  ["all","e","m","h"].forEach(function(k){var x=document.createElement("button");x.className=LS===k?"on":"";x.textContent=T("lv"+k);x.onclick=function(){LS=k;renderHome()};lb.appendChild(x)});
  $("hphone").textContent=(ME.avatar||"👤")+" "+(ME.nick||"");$("hpts").textContent="⭐ "+ME.points+" "+T("pts");$("hplan").textContent=T(ME.tier);
@@ -1598,6 +1605,24 @@ function favRender(){var box=$("favList");box.innerHTML="";var any=false;
 $("toolFav").onclick=function(){show("favs")};
 $("favBack").onclick=function(){show("tools")};
 $("qfav").onclick=function(){favToggle("surah",String(QS.s))};
+/* Mini-barre audio : visible pendant une récitation, sur tous les écrans */
+var hideMini=false;
+function miniActive(){var a=audioEl();return !!(a&&a.src&&!a.ended&&((AU.list&&AU.list.length)||PLAY.on))}
+function miniTitle(){
+ if(AU.list&&AU.list.length){var sur=(SL||[]).filter(function(x){return x.number===AU.s})[0];return (sur?sur.name:"")+" · "+(AU.i+1)+" / "+AU.list.length}
+ var it=PLAY.list&&PLAY.list[PLAY.i];if(it){var s2=(SL||[]).filter(function(x){return x.number===parseInt(it.s,10)})[0];return (s2?s2.name:"")+" · "+it.v}
+ return ""}
+function miniRefresh(){var bar=$("miniBar");if(!bar)return;var on=miniActive()&&!hideMini;
+ var lk=$("lsel");var scr=CUR;if(scr==="game"||scr==="end"||scr==="reg"||scr==="setup")on=false;
+ bar.style.display=on?"flex":"none";
+ if(on){$("miniTitle").textContent=miniTitle();$("miniPP").textContent=audioEl().paused?"▶":"⏸"}}
+$("miniPP").onclick=function(){var a=audioEl();if(a.paused)a.play();else a.pause();miniRefresh()};
+$("miniNext").onclick=function(){if(AU.list&&AU.list.length){AU.done=0;auPlayIdx(AU.i+1)}else if(PLAY.on){PLAY.i++;playNext()}miniRefresh()};
+$("miniX").onclick=function(){hideMini=true;stopPlay();AU.list=[];audioEl().pause();miniRefresh()};
+(function(){var a=audioEl();if(!a)return;
+ a.addEventListener("play",function(){hideMini=false;miniRefresh()});
+ a.addEventListener("pause",miniRefresh);a.addEventListener("ended",miniRefresh);})();
+setInterval(miniRefresh,700);
 function setLang(l){lang=l;try{localStorage.setItem("ilm_lang",l)}catch(e){}
  document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T(e.getAttribute("data-i"))});
