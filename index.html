@@ -147,7 +147,7 @@ html,body{overscroll-behavior-y:contain}
 </div>
 <button class="main" id="rgo" data-i="getcode">Recevoir le code par SMS</button>
 
-<p class="mut center" style="margin-top:14px">Version 11.61.1 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
+<p class="mut center" style="margin-top:14px">Version 11.62.0 · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></p>
 </section>
 
 <section id="setup" class="hide">
@@ -538,7 +538,7 @@ $("qnum").onchange=function(){QS.nm=this.checked;qsave();applyQ()};
 $("qtr").onchange=function(){QS.tr=this.value;qsave();loadSurah(QS.s)};
 $("qprev").onclick=function(){loadSurah(QS.s-1)};$("qnext").onclick=function(){loadSurah(QS.s+1)};
 
-var APPV="11.61.1";
+var APPV="11.62.0";
 function verGt(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++){var u=x[i]||0,v=y[i]||0;if(u>v)return true;if(u<v)return false}return false}
 function checkUpd(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&verGt(j.v,APPV))$("updbar").classList.remove("hide")}).catch(function(){})}catch(e){}}
 $("updgo").onclick=function(){var done=function(){location.replace(location.pathname+"?v="+Date.now())};
@@ -576,7 +576,7 @@ var CUR="reg";function show(id){if(CUR==="stories"&&id!=="stories"){stStop();amb
  ["th","tb","tk","tp"].forEach(function(t){$(t).classList.toggle("on",on[id]===t)});
  if(id==="home"){refreshMe().then(renderHome).catch(function(){});checkTourNotif();loadStats()}
  if(id==="board")loadLb();if(id==="prof"){loadProf();renderNotifBtn();loadStats();loadLevel()}if(id==="tourn")renderTourn();if(id==="dua"){renderDua();renderAlpha();showDuaTab("dua")}if(id==="memo")renderMemoScreen();if(id==="prayer")prayLoad();if(id==="audio")auRender();if(id==="progress"){prLoad();bdLoad()}if(id==="courses"){crBackList()}if(id==="ramadan"){rmLoad()}if(id==="home"){bdLoad();prayNotify();loadLevel();remCheck()}if(id==="rem"){remRender()}miniRefresh();if(id==="favs"){favLoad().then(favRender)}if(id==="dua"||id==="courses"||id==="quran"){favLoad()}if(id==="home"){ramCheck()}if(id==="tasbih")tasRender();if(id==="stories")stRender();if(id==="help"){renderHelp();renderVoices()}}
-function renderHome(){if(!ME)return;syncWidget();var lb=$("lvls");lb.innerHTML="";
+function renderHome(){if(!ME)return;ilmGoTry();syncWidget();var lb=$("lvls");lb.innerHTML="";
  ["all","e","m","h"].forEach(function(k){var x=document.createElement("button");x.className=LS===k?"on":"";x.textContent=T("lv"+k);x.onclick=function(){LS=k;renderHome()};lb.appendChild(x)});
  $("hphone").textContent=(ME.avatar||"👤")+" "+(ME.nick||"");setCoin($("hpts"),ME.points,T("pts"));$("hplan").textContent=T(ME.tier);
  var lim=ME.tier==="free"?3:10;$("hleft").textContent=T("left")+" : "+(ME.plays_left===null?"∞":ME.plays_left+"/"+lim);
@@ -1707,6 +1707,15 @@ function remCheck(){if(!ME)return;var now=new Date();
   rpc("my_days",{p_month:y+"-"+("0"+(m+1)).slice(-2)}).then(function(list){var has=(list||[]).some(function(x){return x.d===key});
    if(!has)rwEnqueue({id:"serie_"+key,icon:"🔥",title:(T("remSerT")||"Ta série du jour"),text:(T("remSerTxt")||"Tu n’as encore rien fait aujourd’hui. Un petit effort suffit !"),seeLabel:(T("remSerBtn")||"Ouvrir ma progression"),target:"progress"})}).catch(function(){})}}
 function setCoin(el,n,label){el.textContent="";var i=document.createElement("img");i.src="ilm-coin.png";i.className="coin";i.alt="";el.appendChild(i);el.appendChild(document.createTextNode(" "+n+(label?" "+label:"")))}
+/* Boutons du widget Android : ouvrent directement la bonne page */
+var GO_PENDING=null;
+function ilmGoRun(n){
+ if(n==="quran"){show("quran");return}
+ if(n==="dua"){show("dua");return}
+ if(n==="tasbih"){show("tasbih");return}
+ if(n==="quiz"){show("home");setTimeout(function(){var b=$("play");if(b)b.click()},350)}}
+function ilmGo(n){GO_PENDING=n;ilmGoTry()}
+function ilmGoTry(){if(!GO_PENDING||!ME)return;var n=GO_PENDING;GO_PENDING=null;ilmGoRun(n)}
 function setLang(l){lang=l;try{localStorage.setItem("ilm_lang",l)}catch(e){}
  document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T(e.getAttribute("data-i"))});
