@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Administration</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f2b3d;color:#f2f5f8;font-family:Roboto,Arial,sans-serif;padding:16px}
+h1{margin:0 0 12px}
+.card{background:#16384d;border:2px solid #2a4d63;border-radius:14px;padding:10px 12px;margin:6px 0}
+.mut{color:#a9bccd;font-size:.85rem}
+button{font:inherit;border-radius:12px;border:2px solid #2a4d63;background:#0f2b3d;color:#f2f5f8;padding:8px 14px}
+button.main{background:#f08a3c;color:#0f2b3d;border-color:#f08a3c}
+input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:2px solid #2a4d63;background:#16384d;color:#f2f5f8;margin:8px 0}
+.row{display:flex;gap:8px}.row .card{flex:1;text-align:center;margin:0}
+</style>
+</head>
+<body>
+<h1>Administration</h1>
+<div id="gate" class="mut">Vérification de l’accès…</div>
+<div id="panel" style="display:none">
+<div class="row"><div class="card"><b id="nAct" style="font-size:1.3rem">0</b><div class="mut">Actifs</div></div><div class="card"><b id="nBlk" style="font-size:1.3rem">0</b><div class="mut">Bloqués</div></div></div>
+<input id="q" type="search" placeholder="Rechercher un nom ou un e-mail" autocomplete="off">
+<p id="msg" class="mut"></p>
+<div id="list"></div>
+</div>
+<script>
+(function(){
+var SB_URL="https://yxigtouknglbnqjqfedy.supabase.co",SB_KEY="sb_publishable_jjSq7Fvj5eEIKSrjuITNsw_LkHXHW7_";
+function $(i){return document.getElementById(i)}
+function getSes(){try{return JSON.parse(localStorage.getItem("ilm_ses")||"null")}catch(e){return null}}
+function token(){var s=getSes();if(!s)return Promise.reject(new Error("no_session"));
+ if(s.expires_at-60>Date.now()/1000)return Promise.resolve(s.access_token);
+ return fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})})
+  .then(function(r){return r.json()}).then(function(j){if(!j.access_token)throw new Error("no_session");
+   var n={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600)};
+   try{localStorage.setItem("ilm_ses",JSON.stringify(n))}catch(e){}return n.access_token})}
+function rpc(fn,args){return token().then(function(tk){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify(args||{})})})
+ .then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw new Error((j&&j.message)||"error");return j})})}
+function render(list){var box=$("list");box.innerHTML="";var a=0,b=0;
+ list.forEach(function(u){if(u.restricted)b++;else a++;
+  var row=document.createElement("div");row.className="card";
+  var n=document.createElement("b");n.textContent=u.nick||u.email;
+  var m=document.createElement("div");m.className="mut";m.textContent=u.email+" · "+u.points+" pts";
+  var st=document.createElement("div");st.style.margin="4px 0";st.textContent=u.restricted?"⛔ Bloqué (ne peut pas jouer)":"✅ Actif";
+  var bt=document.createElement("button");bt.className=u.restricted?"main":"";bt.textContent=u.restricted?"Débloquer":"Bloquer";var armed=false;
+  bt.onclick=function(){if(!armed){armed=true;bt.textContent="Confirmer";return}
+   bt.disabled=true;rpc("admin_set_restricted",{p_user:u.id,p_on:!u.restricted}).then(load).catch(function(){bt.disabled=false;$("msg").textContent="Action impossible."})};
+  row.appendChild(n);row.appendChild(m);row.appendChild(st);row.appendChild(bt);box.appendChild(row)});
+ $("nAct").textContent=a;$("nBlk").textContent=b;
+ if(!list.length){var e=document.createElement("p");e.className="mut";e.textContent="Aucun utilisateur trouvé.";box.appendChild(e)}}
+function load(){$("msg").textContent="";rpc("admin_list_users",{p_search:$("q").value.trim(),p_limit:50}).then(render).catch(function(){$("msg").textContent="Chargement impossible."})}
+var timer=null;$("q").oninput=function(){clearTimeout(timer);timer=setTimeout(load,400)};
+// Accès : la page ne montre rien tant que le serveur n'a pas confirmé que le compte est administrateur.
+rpc("is_admin").then(function(v){
+ if(v===true){$("gate").style.display="none";$("panel").style.display="block";load()}
+ else{$("gate").textContent="Accès refusé."}
+}).catch(function(){$("gate").textContent="Accès refusé. Connecte-toi d’abord à Ilm Quiz dans ce navigateur."});
+})();
+</script>
+</body>
+</html>
